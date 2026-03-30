@@ -1,0 +1,541 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Torneo Pádel — Todos con Todos&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>*{box-sizing:border-box;margin:0;padding:0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg:#0f1117;--card:#1a1d27;--card2:#12141e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--border:#2a2d3e;--borderl:#3a3d52;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--yellow:#f5c500;--blue:#4a9eff;--green:#22c55e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--red:#ef4444;--orange:#f97316;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--t1:#f0f2ff;--t2:#8b8fa8;--t3:#555870;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body{background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input,select{background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--t1);font-family:inherit}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input:focus,select:focus{outline:2px solid var(--yellow);border-color:transparent}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button{cursor:pointer;font-family:inherit}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Header */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.header{background:var(--card);border-bottom:1px solid var(--border);padding:24px 20px 20px;text-align:center}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge{display:inline-block;background:#1e2540;border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:11px;color:var(--t2);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.title{font-size:26px;font-weight:800;color:var(--t1);letter-spacing:-.5px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.subtitle{font-size:13px;color:var(--t2);margin-top:6px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stats-row{display:flex;justify-content:center;gap:16px;margin-top:14px;flex-wrap:wrap}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stat-box{background:#1e2540;border-radius:8px;padding:8px 16px;text-align:center}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stat-num{font-size:18px;font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stat-lbl{font-size:10px;color:var(--t3);margin-top:2px;letter-spacing:1px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sync{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font-size:11px;color:var(--t3)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Tabs */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tabs{display:flex;border-bottom:1px solid var(--border);background:var(--card);padding:0 20px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tab-btn{padding:14px 20px;font-size:14px;background:none;border:none;border-bottom:2px solid transparent;color:var(--t2);font-weight:500;transition:all .2s}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tab-btn.active{border-bottom-color:var(--yellow);color:var(--yellow);font-weight:700}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Body */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.body{padding:20px 16px;max-width:720px;margin:0 auto}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.section-title{font-size:11px;font-weight:700;color:var(--t3);letter-spacing:2px;text-transform:uppercase;margin:20px 0 12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Card */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Tabla */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-row:last-child{border-bottom:none}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-row.first{background:#1e2030}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.medal{width:28px;text-align:center;font-size:20px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#000;flex-shrink:0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-info{flex:1;min-width:0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-name{font-weight:700;font-size:15px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-name.gold{color:var(--yellow)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.you-badge{font-size:10px;background:var(--blue);color:#000;padding:1px 7px;border-radius:10px;font-weight:800;margin-left:6px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-sub{font-size:11px;color:var(--t3);margin-top:2px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pts-box{text-align:right}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pts-num{font-size:22px;font-weight:900}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pts-lbl{font-size:10px;color:var(--t3)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.diff-box{text-align:right;min-width:40px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.diff-num{font-size:13px;font-weight:700}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.diff-sets{font-size:10px;color:var(--t3)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Premios */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prizes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prize-card{border:1px solid var(--border);border-radius:12px;padding:14px 8px;text-align:center;background:var(--card)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prize-card.gold{background:#1e1a00;border-color:#c49d00}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prize-icon{font-size:22px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prize-amt{font-size:14px;font-weight:800;margin-top:6px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prize-name{font-size:12px;color:var(--t2);margin-top:4px;font-weight:600}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Fixture */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.fecha-header{display:flex;align-items:center;gap:8px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.played-badge{font-size:10px;background:var(--green);color:#000;padding:2px 8px;border-radius:10px;font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.match-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:10px;display:flex}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.match-card.played{border-color:var(--borderl)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.match-stripe{width:4px;flex-shrink:0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.match-body{flex:1;padding:14px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.match-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.cancha-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700;margin-bottom:4px;display:inline-block}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.match-names{display:flex;align-items:center;gap:8px;flex-wrap:wrap}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.match-team{font-weight:800;font-size:15px;color:var(--t1)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.match-team.winner{color:var(--yellow)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.match-vs{color:var(--t3);font-size:12px;font-weight:700}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.match-score{font-size:13px;color:var(--t2);margin-top:6px;font-family:monospace;letter-spacing:1px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.load-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card2);color:var(--t2);font-size:13px;font-weight:700;white-space:nowrap;transition:all .2s}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.load-btn.played{color:var(--yellow);border-color:var(--borderl)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Reglamento */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.rule-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.rule-icon{font-size:20px;flex-shrink:0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.rule-title{font-weight:700;font-size:14px;color:var(--t1);margin-bottom:4px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.rule-body{color:var(--t2);font-size:13px;line-height:1.6}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Modal */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal{background:#1a1d27;border:1px solid var(--borderl);border-radius:16px;padding:24px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-title{font-weight:800;font-size:17px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-sub{font-size:12px;color:var(--t3);margin-bottom:20px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.close-btn{background:none;border:none;color:var(--t3);font-size:22px;padding:0 4px;line-height:1}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Teams in modal */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.teams-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:20px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.team-box{text-align:center;padding:12px 8px;background:var(--card2);border:1px solid var(--border);border-radius:10px;transition:all .3s}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.team-box.winner{background:#1e1a00;border-color:var(--yellow)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.team-avatars{display:flex;justify-content:center;gap:4px;margin-bottom:4px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.team-name{font-size:13px;font-weight:800;color:var(--t1)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.team-name.winner{color:var(--yellow)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.team-pair{font-size:12px;color:var(--t2);font-weight:500}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.winner-label{font-size:11px;color:var(--yellow);margin-top:4px;font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.vs-label{text-align:center;font-size:12px;color:var(--t3);font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Sets */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.set-block{margin-bottom:14px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.set-label{font-size:11px;font-weight:800;color:var(--t3);letter-spacing:1px;margin-bottom:8px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.set-inputs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.set-input{width:56px;text-align:center;font-size:24px;font-weight:900;padding:8px 4px;border-radius:8px;transition:border-color .2s}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tb-label{font-size:11px;color:var(--orange);font-weight:800;margin-left:8px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tb-input{width:48px;text-align:center;font-size:18px;font-weight:800;padding:6px 4px;border-color:var(--orange)!important;border-radius:8px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tb-result{font-size:12px;color:var(--green);margin-left:4px;font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.set-check{color:var(--green);font-size:14px;margin-left:4px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Ausencias */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.abs-section{border-top:1px solid var(--border);padding-top:16px;margin-top:4px;margin-bottom:16px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.abs-title{font-size:11px;font-weight:800;color:var(--t3);letter-spacing:1px;margin-bottom:10px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.abs-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.abs-select{flex:1;font-size:12px;padding:6px 8px;border-radius:8px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Save btn */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.save-btn{flex:2;padding:13px;font-size:15px;border-radius:10px;border:none;font-weight:900;transition:all .3s}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.save-btn.ready{background:var(--yellow);color:#000}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.save-btn.notready{background:#2a2d3e;color:var(--t3);opacity:.6}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Loading */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.loading{display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.loading-icon{font-size:40px;animation:spin 1.5s linear infinite}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes spin{to{transform:rotate(360deg)}}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* hidden */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hidden{display:none!important}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Falta badge colors */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.falta-ok{color:var(--t3)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.falta-warn{color:var(--orange)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.falta-bad{color:var(--red)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="loading" class="loading"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="loading-icon"&gt;🎾&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div style="color:var(--t2);font-size:14px"&gt;Cargando torneo...&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="app" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="badge"&gt;🎾 Torneo de Pádel&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1 class="title"&gt;Todos con Todos&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="subtitle"&gt;8 jugadores · 7 fechas · Todos los lunes&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stats-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-box"&gt;&lt;div class="stat-num" id="stat-partidos" style="color:var(--yellow)"&gt;0/14&lt;/div&gt;&lt;div class="stat-lbl"&gt;PARTIDOS&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-box"&gt;&lt;div class="stat-num" style="color:var(--green)"&gt;$400.000&lt;/div&gt;&lt;div class="stat-lbl"&gt;POZO&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-box"&gt;&lt;div class="stat-num" style="color:var(--blue)"&gt;8&lt;/div&gt;&lt;div class="stat-lbl"&gt;JUGADORES&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="sync"&gt;&lt;span class="sync-dot" id="sync-dot"&gt;&lt;/span&gt;&lt;span id="sync-text"&gt;Conectando...&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Tabs --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="tabs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="tab-btn active" onclick="showTab('tabla')"&gt;Tabla&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="tab-btn" onclick="showTab('fixture')"&gt;Fixture&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="tab-btn" onclick="showTab('reglamento')"&gt;Reglamento&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="tab-tabla"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="tab-fixture" class="hidden"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="tab-reglamento" class="hidden"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Modal --&gt;</p>
+<p class="p1">&lt;div id="modal" class="modal-overlay hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="modal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="modal-title"&gt;Cargar resultado&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="close-btn" onclick="closeModal()"&gt;×&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-sub" id="modal-sub"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="teams-grid" id="modal-teams"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="modal-sets"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="abs-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="abs-title"&gt;AUSENCIAS&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="modal-abs"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="display:flex;gap:10px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="closeModal()" style="flex:1;padding:12px;border-radius:10px;border:1px solid var(--border);background:none;color:var(--t2);font-weight:700;font-size:14px"&gt;Cancelar&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="save-btn notready" id="save-btn" onclick="saveResult()"&gt;Completá el resultado&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Firebase --&gt;</p>
+<p class="p1">&lt;script type="module"&gt;</p>
+<p class="p1">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";</p>
+<p class="p1">import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";</p>
+<p class="p2"><br></p>
+<p class="p1">const firebaseConfig = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>apiKey: "AIzaSyBazZRTpRZZeeCPTOgJ4C940P9uQlJt1M4",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>authDomain: "torneo-padel-35ae7.firebaseapp.com",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>databaseURL: "https://torneo-padel-35ae7-default-rtdb.firebaseio.com",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>projectId: "torneo-padel-35ae7",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>storageBucket: "torneo-padel-35ae7.firebasestorage.app",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>messagingSenderId: "105400764312",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>appId: "1:105400764312:web:bda7d7e4c6cce210584ded"</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">const app = initializeApp(firebaseConfig);</p>
+<p class="p1">const db = getDatabase(app);</p>
+<p class="p1">const dbRef = ref(db, "torneo/resultados");</p>
+<p class="p2"><br></p>
+<p class="p1">window._db = db;</p>
+<p class="p1">window._dbRef = dbRef;</p>
+<p class="p1">window._set = set;</p>
+<p class="p1">window._ref = ref;</p>
+<p class="p2"><br></p>
+<p class="p1">const PLAYERS = ["Franco","Gastón","Nico","Facu","Fede","Brian","Juan","Marcos"];</p>
+<p class="p1">const AVATAR_COLORS = ["#4a9eff","#f5c500","#22c55e","#f97316","#a855f7","#ef4444","#06b6d4","#ec4899"];</p>
+<p class="p1">const FIXTURE = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{fecha:1,partidos:[{id:"1a",cancha:"Cubierta",p1:"Franco",p2:"Gastón",p3:"Nico",p4:"Facu"},{id:"1b",cancha:"Descubierta",p1:"Fede",p2:"Brian",p3:"Juan",p4:"Marcos"}]},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{fecha:2,partidos:[{id:"2a",cancha:"Cubierta",p1:"Gastón",p2:"Marcos",p3:"Brian",p4:"Facu"},{id:"2b",cancha:"Descubierta",p1:"Franco",p2:"Juan",p3:"Fede",p4:"Nico"}]},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{fecha:3,partidos:[{id:"3a",cancha:"Cubierta",p1:"Franco",p2:"Brian",p3:"Juan",p4:"Facu"},{id:"3b",cancha:"Descubierta",p1:"Fede",p2:"Gastón",p3:"Nico",p4:"Marcos"}]},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{fecha:4,partidos:[{id:"4a",cancha:"Cubierta",p1:"Juan",p2:"Gastón",p3:"Facu",p4:"Marcos"},{id:"4b",cancha:"Descubierta",p1:"Franco",p2:"Fede",p3:"Brian",p4:"Nico"}]},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{fecha:5,partidos:[{id:"5a",cancha:"Cubierta",p1:"Franco",p2:"Facu",p3:"Fede",p4:"Marcos"},{id:"5b",cancha:"Descubierta",p1:"Juan",p2:"Nico",p3:"Gastón",p4:"Brian"}]},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{fecha:6,partidos:[{id:"6a",cancha:"Cubierta",p1:"Nico",p2:"Gastón",p3:"Brian",p4:"Facu"},{id:"6b",cancha:"Descubierta",p1:"Franco",p2:"Marcos",p3:"Fede",p4:"Juan"}]},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{fecha:7,partidos:[{id:"7a",cancha:"Cubierta",p1:"Franco",p2:"Nico",p3:"Fede",p4:"Facu"},{id:"7b",cancha:"Descubierta",p1:"Juan",p2:"Brian",p3:"Gastón",p4:"Marcos"}]},</p>
+<p class="p1">];</p>
+<p class="p1">const PRIZE = [200000,100000,60000,40000];</p>
+<p class="p1">const MEDALS = ["🥇","🥈","🥉","4°"];</p>
+<p class="p2"><br></p>
+<p class="p1">let results = {};</p>
+<p class="p1">let editMatch = null;</p>
+<p class="p1">let editForm = {};</p>
+<p class="p2"><br></p>
+<p class="p1">const avatarColor = n =&gt; AVATAR_COLORS[PLAYERS.indexOf(n) % AVATAR_COLORS.length];</p>
+<p class="p1">const avatar = (n,size=28) =&gt; `&lt;div style="width:${size}px;height:${size}px;border-radius:50%;background:${avatarColor(n)};display:flex;align-items:center;justify-content:center;font-size:${size*0.45}px;font-weight:800;color:#000;flex-shrink:0"&gt;${n[0]}&lt;/div&gt;`;</p>
+<p class="p1">const emptySet = () =&gt; ({g1:"",g2:"",tb1:"",tb2:""});</p>
+<p class="p1">const emptyMatch = () =&gt; ({sets:[emptySet(),emptySet(),emptySet()],winner:null,ausencias:{}});</p>
+<p class="p2"><br></p>
+<p class="p1">function setWinner(s){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const g1=parseInt(s.g1),g2=parseInt(s.g2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(isNaN(g1)||isNaN(g2)||s.g1===""||s.g2==="")return null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(g1===6&amp;&amp;g2&lt;=4)return true;if(g2===6&amp;&amp;g1&lt;=4)return false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(g1===7&amp;&amp;g2===5)return true;if(g2===7&amp;&amp;g1===5)return false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(g1===6&amp;&amp;g2===6){const t1=parseInt(s.tb1),t2=parseInt(s.tb2);if(isNaN(t1)||isNaN(t2)||s.tb1===""||s.tb2==="")return null;if(t1&gt;t2)return true;if(t2&gt;t1)return false;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return null;</p>
+<p class="p1">}</p>
+<p class="p1">function displayGames(s){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const g1=parseInt(s.g1),g2=parseInt(s.g2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(isNaN(g1)||isNaN(g2))return{d1:s.g1,d2:s.g2};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(g1===6&amp;&amp;g2===6){const sw=setWinner(s);if(sw===true)return{d1:"7",d2:"6"};if(sw===false)return{d1:"6",d2:"7"};}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return{d1:s.g1,d2:s.g2};</p>
+<p class="p1">}</p>
+<p class="p1">function computeMatchWinner(sets){let w1=0,w2=0;sets.forEach(s=&gt;{const sw=setWinner(s);if(sw===true)w1++;else if(sw===false)w2++;});if(w1===2)return"team1";if(w2===2)return"team2";return null;}</p>
+<p class="p1">function formatScore(sets){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const parts=[];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(const s of sets){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(s.g1===""||s.g2==="")break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sw=setWinner(s);const{d1,d2}=displayGames(s);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const g1=parseInt(s.g1),g2=parseInt(s.g2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(g1===6&amp;&amp;g2===6&amp;&amp;sw!==null)parts.push(`${d1}-${d2}(${sw?s.tb1:s.tb2})`);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else parts.push(`${d1}-${d2}`);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(sw===null)break;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return parts.join("<span class="Apple-converted-space">  </span>");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function calcPoints(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const absR={};PLAYERS.forEach(p=&gt;absR[p]=0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const stats={};PLAYERS.forEach(p=&gt;stats[p]={pts:0,ganados:0,perdidos:0,setsF:0,setsC:0,faltas:0,partidos:0});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>FIXTURE.forEach(f=&gt;f.partidos.forEach(match=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const r=results[match.id];if(!r||!r.winner)return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const t1=[match.p1,match.p2],t2=[match.p3,match.p4];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let sf1=0,sf2=0;r.sets.forEach(s=&gt;{const sw=setWinner(s);if(sw===true)sf1++;else if(sw===false)sf2++;});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>[match.p1,match.p2,match.p3,match.p4].forEach(p=&gt;{if(r.ausencias&amp;&amp;r.ausencias[p]){absR[p]++;stats[p].faltas++;}});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const proc=(p,won,sF,sC)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>stats[p].partidos++;stats[p].setsF+=sF;stats[p].setsC+=sC;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const abs=!!(r.ausencias&amp;&amp;r.ausencias[p]),wo=r.ausencias&amp;&amp;r.ausencias[p]==="wo";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!abs){stats[p].pts+=won?3:1;won?stats[p].ganados++:stats[p].perdidos++;}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else if(absR[p]&lt;=2&amp;&amp;!wo){stats[p].pts+=won?1.5:0.5;won?stats[p].ganados++:stats[p].perdidos++;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>t1.forEach(p=&gt;proc(p,r.winner==="team1",sf1,sf2));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>t2.forEach(p=&gt;proc(p,r.winner==="team2",sf2,sf1));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return Object.entries(stats).map(([name,s])=&gt;({name,...s,diff:s.setsF-s.setsC}))</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sort((a,b)=&gt;b.pts-a.pts||b.ganados-a.ganados||b.diff-a.diff||b.setsF-a.setsF);</p>
+<p class="p1">}</p>
+<p class="p1">const fmtPts=p=&gt;Number.isInteger(p)?String(p):p.toFixed(1);</p>
+<p class="p2"><br></p>
+<p class="p1">function renderTabla(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const standings=calcPoints();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const played=FIXTURE.flatMap(f=&gt;f.partidos).filter(m=&gt;results[m.id]?.winner).length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const total=FIXTURE.flatMap(f=&gt;f.partidos).length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("stat-partidos").textContent=`${played}/${total}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let html=`&lt;div class="section-title"&gt;Clasificación&lt;/div&gt;&lt;div class="card"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>standings.forEach((p,i)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const faltaClass=p.faltas&gt;=3?"falta-bad":p.faltas&gt;=1?"falta-warn":"falta-ok";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const faltaTxt=p.faltas&gt;0?`&lt;span class="${faltaClass}"&gt;${p.faltas} faltas&lt;/span&gt;`:`&lt;span class="falta-ok"&gt;sin faltas&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html+=`&lt;div class="player-row${i===0?" first":""}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="medal"&gt;${i&lt;3?MEDALS[i]:`&lt;span style="font-size:14px;color:var(--t3)"&gt;${i+1}°&lt;/span&gt;`}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>${avatar(p.name,32)}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="player-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="player-name${i===0?" gold":""}"&gt;${p.name}${p.name==="Gastón"?'&lt;span class="you-badge"&gt;TÚ&lt;/span&gt;':""}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="player-sub"&gt;${p.partidos} PJ · ${p.ganados}G ${p.perdidos}P · ${faltaTxt}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pts-box"&gt;&lt;div class="pts-num" style="color:${i===0?"var(--yellow)":i&lt;4?"var(--t1)":"var(--t2)"}"&gt;${fmtPts(p.pts)}&lt;/div&gt;&lt;div class="pts-lbl"&gt;pts&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="diff-box"&gt;&lt;div class="diff-num" style="color:${p.diff&gt;0?"var(--green)":p.diff&lt;0?"var(--red)":"var(--t3)"}"&gt;${p.diff&gt;0?"+"+p.diff:p.diff}&lt;/div&gt;&lt;div class="diff-sets"&gt;${p.setsF}-${p.setsC}&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html+=`&lt;/div&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>html+=`&lt;div class="section-title"&gt;Premios&lt;/div&gt;&lt;div class="prizes"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>PRIZE.forEach((m,i)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html+=`&lt;div class="prize-card${i===0?" gold":""}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prize-icon"&gt;${MEDALS[i]}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prize-amt" style="color:${i===0?"var(--yellow)":"var(--t1)"}"&gt;$${m.toLocaleString("es-AR")}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prize-name"&gt;${standings[i]?.name||"—"}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html+=`&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("tab-tabla").innerHTML=html;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderFixture(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let html="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>FIXTURE.forEach(f=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const allPlayed=f.partidos.every(m=&gt;results[m.id]?.winner);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html+=`&lt;div&gt;&lt;div class="section-title fecha-header"&gt;&lt;span&gt;Fecha ${f.fecha}&lt;/span&gt;${allPlayed?'&lt;span class="played-badge"&gt;JUGADA&lt;/span&gt;':""}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>f.partidos.forEach(match=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const r=results[match.id];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const played=!!r?.winner;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const score=played?formatScore(r.sets):"";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const cov=match.cancha==="Cubierta";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>html+=`&lt;div class="match-card${played?" played":""}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="match-stripe" style="background:${cov?"#4a9eff":"#22c55e"}"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="match-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="match-top"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="cancha-badge" style="color:${cov?"#4a9eff":"#22c55e"};background:${cov?"#1e2d4a":"#1a2e1a"};border:1px solid ${cov?"#2a4a7a":"#2a4e2a"}"&gt;${match.cancha}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="match-names"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="match-team${played&amp;&amp;r.winner==="team1"?" winner":""}"&gt;${match.p1} / ${match.p2}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="match-vs"&gt;VS&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="match-team${played&amp;&amp;r.winner==="team2"?" winner":""}"&gt;${match.p3} / ${match.p4}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>${played?`&lt;div class="match-score"&gt;${score}&lt;/div&gt;`:""}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="load-btn${played?" played":""}" onclick="openModal('${match.id}')"&gt;${played?"✏️ Editar":"+ Cargar"}&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html+=`&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("tab-fixture").innerHTML=html;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderReglamento(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rules=[</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{icon:"👥",title:"Formato",body:"8 jugadores fijos, todos los lunes. Cada uno juega con los otros 7 como pareja — 7 partidos en total."},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{icon:"🏆",title:"Puntuación",body:"Partido ganado → 3 pts · Partido perdido → 1 pt · W.O. → 0 pts"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{icon:"🎾",title:"Sets y tiebreak",body:"Al mejor de 3 sets. Si se llega a 6-6, se juega tiebreak (el set queda 7-6). El 3° set solo si van 1-1."},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{icon:"⚠️",title:"Ausencias (1ª y 2ª falta)",body:"Mandá reemplazo. Puntos al 50%: ganó = 1,5 pt · perdió = 0,5 pt · W.O. = 0."},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{icon:"❌",title:"Ausencias (3ª falta+)",body:"Puede jugar reemplazo, pero el titular suma 0 siempre."},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{icon:"📊",title:"Desempate",body:"1. Partidos ganados · 2. Diferencia de sets · 3. Sets a favor · 4. Resultado entre empatados · 5. Sorteo"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{icon:"⏱️",title:"Tiempo",body:"Tolerancia 10 min. A las 18:10 arranca. Después de 18:10 la otra pareja puede dar W.O."},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{icon:"🌧️",title:"Lluvia",body:"Partido suspendido se pospone sin multa. Si no termina por tiempo, se termina otro día."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("tab-reglamento").innerHTML=rules.map(r=&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="rule-card"&gt;&lt;span class="rule-icon"&gt;${r.icon}&lt;/span&gt;&lt;div&gt;&lt;div class="rule-title"&gt;${r.title}&lt;/div&gt;&lt;div class="rule-body"&gt;${r.body}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`).join("");</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">window.showTab=(tab)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["tabla","fixture","reglamento"].forEach(t=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById(`tab-${t}`).classList.toggle("hidden",t!==tab);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll(".tab-btn").forEach((b,i)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>b.classList.toggle("active",["tabla","fixture","reglamento"][i]===tab);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(tab==="tabla")renderTabla();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(tab==="fixture")renderFixture();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(tab==="reglamento")renderReglamento();</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.openModal=(id)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const match=FIXTURE.flatMap(f=&gt;f.partidos).find(p=&gt;p.id===id);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ex=results[id]||emptyMatch();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sets=[...ex.sets];while(sets.length&lt;3)sets.push(emptySet());</p>
+<p class="p1"><span class="Apple-converted-space">  </span>editMatch=match;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>editForm={...ex,sets:sets.map(s=&gt;({...s})),ausencias:{...ex.ausencias}};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("modal-sub").textContent=`Fecha ${id[0]} · ${match.cancha}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderModal();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("modal").classList.remove("hidden");</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.closeModal=()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("modal").classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>editMatch=null;editForm={};</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">function setActive(i){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(i===0)return true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const w0=setWinner(editForm.sets[0]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(i===1)return w0!==null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const w1=setWinner(editForm.sets[1]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return w0!==null&amp;&amp;w1!==null&amp;&amp;w0!==w1;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderModal(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const m=editMatch;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const mw=computeMatchWinner(editForm.sets);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Teams</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const teamsHTML=`</p>
+<p class="p1"><span class="Apple-converted-space">    </span>${["team1","team2"].map((t,ti)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const n1=ti===0?m.p1:m.p3,n2=ti===0?m.p2:m.p4;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const isW=mw===t;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return `&lt;div class="team-box${isW?" winner":""}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="team-avatars"&gt;${avatar(n1,26)}${avatar(n2,26)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="team-name${isW?" winner":""}"&gt;${n1}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="team-pair"&gt;/ ${n2}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${isW?'&lt;div class="winner-label"&gt;GANADOR 🏆&lt;/div&gt;':""}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).join('&lt;div class="vs-label"&gt;VS&lt;/div&gt;')}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("modal-teams").innerHTML=teamsHTML;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Sets</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let setsHTML="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>[0,1,2].forEach(i=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const active=setActive(i);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const s=editForm.sets[i];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sw=setWinner(s);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const needsTb=parseInt(s.g1)===6&amp;&amp;parseInt(s.g2)===6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const{d1,d2}=displayGames(s);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>setsHTML+=`&lt;div class="set-block" style="opacity:${active?1:0.3}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="set-label"&gt;SET ${i+1}${i===2?" (si necesario)":""}${sw!==null?'&lt;span class="set-check"&gt;✓&lt;/span&gt;':""}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="set-inputs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input class="set-input" type="number" min="0" max="7" placeholder="0" value="${s.g1}" ${active?"":"disabled"}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>style="border-color:${sw===true?"var(--yellow)":"var(--border)"};color:${sw===true?"var(--yellow)":"var(--t1)"}"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>oninput="updateSet(${i},'g1',this.value)"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span style="color:var(--t3);font-size:20px;font-weight:300"&gt;–&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input class="set-input" type="number" min="0" max="7" placeholder="0" value="${s.g2}" ${active?"":"disabled"}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>style="border-color:${sw===false?"var(--yellow)":"var(--border)"};color:${sw===false?"var(--yellow)":"var(--t1)"}"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>oninput="updateSet(${i},'g2',this.value)"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${needsTb?`</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="tb-label"&gt;TB:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input class="tb-input" type="number" min="0" placeholder="0" value="${s.tb1}" oninput="updateSet(${i},'tb1',this.value)"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span style="color:var(--t3)"&gt;–&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input class="tb-input" type="number" min="0" placeholder="0" value="${s.tb2}" oninput="updateSet(${i},'tb2',this.value)"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${sw!==null?`&lt;span class="tb-result"&gt;→ ${d1}-${d2}&lt;/span&gt;`:""}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`:""}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("modal-sets").innerHTML=setsHTML;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Ausencias</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let absHTML="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>[m.p1,m.p2,m.p3,m.p4].forEach(player=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const val=(editForm.ausencias&amp;&amp;editForm.ausencias[player])||"presente";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>absHTML+=`&lt;div class="abs-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>${avatar(player,28)}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span style="font-size:13px;font-weight:700;min-width:60px"&gt;${player}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;select class="abs-select" onchange="updateAbs('${player}',this.value)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="presente"${val==="presente"?" selected":""}&gt;Presente&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="reemplazo"${val==="reemplazo"?" selected":""}&gt;Falta con reemplazo&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="wo"${val==="wo"?" selected":""}&gt;Falta sin reemplazo (W.O.)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("modal-abs").innerHTML=absHTML;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Save button</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const btn=document.getElementById("save-btn");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(mw){btn.className="save-btn ready";btn.textContent="✓ Guardar resultado";}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else{btn.className="save-btn notready";btn.textContent="Completá el resultado";}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">window.updateSet=(i,field,val)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>editForm.sets[i][field]=val.replace(/[^0-9]/g,"");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderModal();</p>
+<p class="p1">};</p>
+<p class="p1">window.updateAbs=(player,val)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!editForm.ausencias)editForm.ausencias={};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(val==="presente")delete editForm.ausencias[player];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else editForm.ausencias[player]=val;</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.saveResult=async()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const winner=computeMatchWinner(editForm.sets);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!winner)return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const{sets,ausencias}=editForm;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>results[editMatch.id]={sets,ausencias:ausencias||{},winner};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>closeModal();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderTabla();renderFixture();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Save to Firebase</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dbRef=window._ref(window._db,"torneo/resultados");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>await window._set(dbRef,results);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setSynced();</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">function setSynced(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("sync-dot").style.background="var(--green)";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now=new Date();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("sync-text").textContent=`Sincronizado ${now.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})}`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Firebase real-time listener</p>
+<p class="p1">onValue(dbRef,(snapshot)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>results=snapshot.val()||{};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("loading").classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("app").classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("sync-dot").style.background="var(--green)";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("sync-text").textContent="En vivo · actualización automática";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderTabla();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderFixture();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderReglamento();</p>
+<p class="p1">},(err)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("sync-dot").style.background="var(--red)";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("sync-text").textContent="Error de conexión";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("loading").classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("app").classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderTabla();renderFixture();renderReglamento();</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
